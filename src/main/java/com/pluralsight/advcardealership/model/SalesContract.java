@@ -59,9 +59,9 @@ public class SalesContract extends Contract{
     public BigDecimal getMonthlyPayment() {
         if (isFinanced) {
             if (getVehicleSold().getPrice().compareTo(VALUE_THRESHOLD) < 0) {
-                return LoanCalculator.calculateMonthlyPayment(getVehicleSold().getPrice(), LOW_VALUE_PERCENT, LOW_VALUE_TERM);
+                return LoanCalculator.calculateMonthlyPayment(getTotalPrice(), LOW_VALUE_PERCENT, LOW_VALUE_TERM);
             } else {
-                return LoanCalculator.calculateMonthlyPayment(getVehicleSold().getPrice(), HIGH_VALUE_PERCENT, HIGH_VALUE_TERM);
+                return LoanCalculator.calculateMonthlyPayment(getTotalPrice(), HIGH_VALUE_PERCENT, HIGH_VALUE_TERM);
             }
         } else {
             return BigDecimal.ZERO;
